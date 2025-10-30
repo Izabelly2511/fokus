@@ -4,10 +4,11 @@ import { FokusButton } from "../../components/FokusButton";
 import { IconPlus } from "../../components/Icons";
 import { router } from "expo-router";
 import useTaskContext from "../../components/context/useTaskContext";
+
  
 export default function Task() {
  
-    const { tasks } = useTaskContext();
+    const { tasks, deleteTask } = useTaskContext();
  
  
     return (
@@ -19,6 +20,7 @@ export default function Task() {
                         renderItem={({ item }) => <TaskItem
                             completed={item.completed}
                             text={item.description}
+                            onPressDelete={() => deleteTask(item.id)}
                         />}
                         keyExtractor={item => item.id}
                         ItemSeparatorComponent={() => <View style={{height:8}} />}
